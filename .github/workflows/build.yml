@@ -1,0 +1,37 @@
+name: Build Windows app
+on:
+  push:
+    paths: ['DesktopForiPhone.zip', '.github/workflows/build.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $ProgressPreference = 'SilentlyContinue'
+          Expand-Archive DesktopForiPhone.zip src
+          if (-not (Select-String -Path src/DesktopForiPhone.cs -SimpleMatch '-reset 0' -Quiet)) { throw 'Old zip: upload version 2.2' }
+          Invoke-WebRequest 'https://github.com/leapbtw/uxplay-windows/releases/download/2.0.0.1736/uxplay-windows.zip' -OutFile engine.zip
+          New-Item -ItemType Directory out | Out-Null
+          Expand-Archive engine.zip out/engine
+          Push-Location src
+          & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /codepage:65001 /target:winexe /win32icon:app.ico /out:..\out\DesktopForiPhone.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll DesktopForiPhone.cs
+          if ($LASTEXITCODE -ne 0) { throw 'compile failed' }
+          Pop-Location
+          Copy-Item src/NOTICE.txt out/
+          Compress-Archive -Path out/* -DestinationPath DesktopForiPhone-Windows.zip
+      - name: Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view v2.2 *> $null
+          if ($LASTEXITCODE -eq 0) { gh release upload v2.2 DesktopForiPhone-Windows.zip --clobber }
+          else { gh release create v2.2 DesktopForiPhone-Windows.zip --title "Desktop for iPhone 2.2" --notes "Created by Qais. Built on UxPlay (GPLv3): github.com/leapbtw/uxplay-windows. Unzip, then open DesktopForiPhone.exe" }
+          exit $LASTEXITCODE
