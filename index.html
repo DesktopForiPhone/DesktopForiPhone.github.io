@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop for iPhone</title>
+<meta name="claude:search" content="Desktop for iPhone is a landing page for an upcoming Windows app that mirrors an iPhone screen to a PC or laptop. It explains the steps in Arabic and shows a download button marked as coming soon.">
+<style>
+:root{--bg:#f5f7fb;--fg:#141a2a;--mut:#5b657a;--card:#fff;--ac:#3457e0}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1120;--fg:#eef1fa;--mut:#9aa5bd;--card:#171d30;--ac:#7b95ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;line-height:1.7}
+main{max-width:680px;margin:auto;padding:40px 20px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{text-align:center}h1{margin:12px 0 4px;font-size:2rem}header p{color:var(--mut);margin:0}
+button{margin-top:20px;padding:12px 28px;border:0;border-radius:12px;background:var(--ac);color:#fff;font:inherit;opacity:.6}
+</style>
+<header>
+<svg width="128" height="128" viewBox="0 0 96 96" aria-hidden="true"><rect width="96" height="96" rx="22" fill="#3457e0"/><rect x="14" y="24" width="56" height="38" rx="5" fill="none" stroke="#fff" stroke-width="5"/><path d="M32 74h20M42 62v12" stroke="#fff" stroke-width="5" stroke-linecap="round"/><rect x="58" y="36" width="24" height="40" rx="6" fill="#fff"/><text x="70" y="62" text-anchor="middle" font-size="18" font-weight="700" font-family="system-ui,sans-serif" fill="#3457e0">Q</text><g fill="#fff" font-family="system-ui,sans-serif" font-size="9" font-weight="700" text-anchor="middle" direction="ltr"><text x="36" y="37">Desktop</text><text x="36" y="47">iPhone</text><text x="36" y="57">iOS</text></g></svg>
+<h1 dir="ltr">Desktop for iPhone</h1>
+<p dir="ltr"><strong>by Qais</strong></p>
+<p>شاشة الآيفون على كمبيوتر ويندوز</p>
+<button id="dl" type="button" style="opacity:1;cursor:pointer">تنزيل النسخة التجريبية لويندوز</button>
+<p id="msg" role="status"></p>
+</header>
+<style>
+section{background:var(--card);border-radius:16px;padding:8px 24px;margin-top:32px}
+small{display:block;text-align:center;color:var(--mut);margin-top:24px}
+</style>
+<section>
+<h2>كيف رح يشتغل؟</h2>
+<ol>
+<li>شغّل البرنامج على الكمبيوتر.</li>
+<li>وصّل الآيفون والكمبيوتر على نفس شبكة الواي فاي.</li>
+<li>من مركز التحكم اختار «انعكاس الشاشة» ثم اسم الكمبيوتر.</li>
+<li>كبّر العرض على كامل الشاشة.</li>
+</ol>
+</section>
+<small>من تطوير قيس © 2026. البرنامج قيد التطوير. هذا مشروع مستقل وغير تابع لشركة Apple.</small>
+</main>
+<script>
+document.getElementById('dl').onclick=async function(){
+  var f='DesktopForiPhone.zip',m=document.getElementById('msg');
+  if(!window.claude){location.href=f;return}
+  try{
+    var d=await window.claude.use('downloads');
+    if(!d){m.textContent='التنزيل مش متاح هون، افتح الصفحة بمتصفح اللابتوب.';return}
+    var r=await fetch(f);if(!r.ok)throw 0;
+    await d.save({filename:f,data:await r.blob()});
+    m.textContent='تم التنزيل ✓';
+  }catch(e){m.textContent='ما تم التنزيل، جرّب مرة تانية.'}
+};
+</script>
+</body>
+</html>
